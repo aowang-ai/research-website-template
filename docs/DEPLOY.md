@@ -15,8 +15,8 @@ Worker 配置见 `wrangler.jsonc`：
 | Worker 名称 | `zhiwenchen-site` |
 | 静态目录 | `./out` |
 | 404 | `not_found_handling: "404-page"`（返回 `out/404.html`） |
-| 预览地址 | https://zhiwenchen-site.wangaotongji.workers.dev |
-| 正式域名 | `zhiwenchen.com`、`www.zhiwenchen.com`（DNS 切换后生效，见下文；`src/app/layout.tsx` 的 `metadataBase` 也是 `https://zhiwenchen.com`） |
+| workers.dev 地址 | https://zhiwenchen-site.wangaotongji.workers.dev （`workers_dev: true`，便于排障） |
+| 正式域名 | https://zhiwenchen.com 、https://www.zhiwenchen.com （Workers Custom Domains，2026-10-06 上线；`src/app/layout.tsx` 的 `metadataBase` 也是 `https://zhiwenchen.com`） |
 
 Cloudflare Account ID：`a1d7542d06e5119c859e11e7755043c2`。
 
@@ -60,20 +60,21 @@ CLOUDFLARE_ACCOUNT_ID=a1d7542d06e5119c859e11e7755043c2 \
    或 Dashboard → Workers & Pages → `zhiwenchen-site` → Deployments → Rollback。
 2. **Git 回滚**：`git revert <bad-commit>` 后 push 到 `main`，Actions 会自动重新部署。
 
-## 自定义域名（DNS 切换）
+## 自定义域名
 
-`zhiwenchen.com` 的 DNS 托管在 Cloudflare。切换步骤：
+`zhiwenchen.com`、`www.zhiwenchen.com` 通过 `wrangler.jsonc` 里的 `routes`（`custom_domain: true`）绑定到本 Worker，
+DNS 记录和证书由 Cloudflare 自动管理（Dashboard → Workers → `zhiwenchen-site` → Settings → Domains & Routes）。
 
-1. 在 Cloudflare 删除指向 Vercel 的记录：`zhiwenchen.com`、`www.zhiwenchen.com` 两条 CNAME（`*.vercel-dns-017.com`），
-   `_vercel` TXT 验证记录可一并删除。**不要动** `static.zhiwenchen.com`（R2）以及 MX / SPF / DKIM 邮件记录。
-2. 在 `wrangler.jsonc` 加入：
-   ```jsonc
-   "routes": [
-     { "pattern": "zhiwenchen.com", "custom_domain": true },
-     { "pattern": "www.zhiwenchen.com", "custom_domain": true }
-   ]
-   ```
-3. push 到 `main`（或本地 `wrangler deploy`），Wrangler 会自动创建 DNS 记录和证书。
+2026-10-06 从 Vercel 切换时做的变更：
+
+- 删除了指向 Vercel 的 `zhiwenchen.com`、`www.zhiwenchen.com` CNAME（`72b9922e6457fd3d.vercel-dns-017.com`）和两条 `_vercel` TXT 验证记录
+- 保留 `static.zhiwenchen.com`（R2）以及 MX / SPF / DKIM 邮件记录
+- `wrangler deploy` 自动创建了两个 Custom Domain
+
+如需回退到 Vercel：在 `wrangler.jsonc` 删除 `routes` 并重新部署（或在 Dashboard 移除 Custom Domain），
+再按原值重建上述 CNAME/TXT 记录（前提是 Vercel 项目已恢复可用）。
+
+不要在 Cloudflare DNS 里手动给 apex / `www` 再加 A/CNAME 记录，会和 Custom Domain 冲突。
 
 ## 验证
 

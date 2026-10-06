@@ -1,11 +1,15 @@
 {
   "name": "zhiwenchen-site",
   "compatibility_date": "2026-09-30",
+  // Keep the *.workers.dev preview URL available alongside the custom domains.
+  "workers_dev": true,
   "assets": {
     // `npm run build` (Next.js static export) writes the site here.
     "directory": "./out",
     "not_found_handling": "404-page"
-  }
-  // Custom domains (zhiwenchen.com / www.zhiwenchen.com) are added at DNS cutover time,
-  // see docs/DEPLOY.md.
+  },
+  "routes": [
+    { "pattern": "zhiwenchen.com", "custom_domain": true },
+    { "pattern": "www.zhiwenchen.com", "custom_domain": true }
+  ]
 }

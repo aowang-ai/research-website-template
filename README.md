@@ -91,8 +91,8 @@ npm --version
 本仓库以 Next.js 静态导出（`output: "export"`）的方式，通过 GitHub Actions 部署到 **Cloudflare Workers（Static Assets）**（已不再使用 GitHub Pages / Vercel）：
 
 - push 到 `main` 自动部署，也可在 Actions 页手动运行；PR 只做构建检查
-- Worker：`zhiwenchen-site`，预览地址 https://zhiwenchen-site.wangaotongji.workers.dev
-- 正式域名：`zhiwenchen.com`（DNS 切换后）
+- 正式域名：https://zhiwenchen.com （及 www）
+- Worker：`zhiwenchen-site`，workers.dev 地址 https://zhiwenchen-site.wangaotongji.workers.dev
 - 需要的 Secrets：`CLOUDFLARE_API_TOKEN`、`CLOUDFLARE_ACCOUNT_ID`
 - 包管理器：npm（`package-lock.json`）
 
