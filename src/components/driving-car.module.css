@@ -1,5 +1,5 @@
 .lane {
-  --car-width: clamp(82px, 11vw, 114px);
+  --car-width: clamp(82px, 11vw, 102px);
   --shoulder: clamp(28px, 50vw - 474px, 85px);
   position: relative;
   flex: 1;
@@ -13,7 +13,7 @@
   border-radius: 6px;
 }
 
-/* Leave space behind the tailpipe and fade out well before the navigation. */
+/* Leave space for the light trail and fade out well before the navigation. */
 .track {
   position: absolute;
   inset: 0 0 0 calc(-1 * var(--shoulder));
@@ -21,7 +21,13 @@
   align-items: center;
   overflow: hidden;
   pointer-events: none;
-  mask-image: linear-gradient(to right, transparent, black 9%, black 90%, transparent);
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    black min(9%, var(--shoulder)),
+    black 90%,
+    transparent
+  );
 }
 
 .car {
@@ -40,52 +46,54 @@
   transform-origin: 0 0;
 }
 
-.wake,
 .exhaust,
+.glint,
 .lights {
   opacity: 0;
 }
 
-.lane > a:is(:hover, :focus-visible) .lights {
-  opacity: 0.9;
+.lane > a:is(:focus-visible, :active) .lights,
+.driving .lights {
+  opacity: 0.95;
+}
+
+@media (hover: hover) {
+  .lane > a:hover .lights {
+    opacity: 0.95;
+  }
 }
 
 @media (max-width: 680px) {
   .lane {
     --shoulder: 18px;
-    --car-width: clamp(66px, 100vw - 394px, 78px);
+    --car-width: 82px;
     margin-right: 8px;
   }
 }
 
-@media (max-width: 459px) {
+@media (max-width: 579px) {
   .lane {
-    display: none;
+    --shoulder: 16px;
+    --car-width: 90px;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .driving .shell {
-    transform-origin: 55px 70px;
     animation: suspension 1.8s ease-in-out;
   }
 
   .driving .exhaust {
-    transform-origin: 10px 67px;
-    animation: boost 0.88s ease-out both;
-  }
-
-  .driving .flame {
-    transform-origin: 10px 67px;
-    animation: flicker 0.105s ease-in-out 9 alternate;
+    transform-origin: 13px 64px;
+    animation: boost 0.91s ease-out both;
   }
 
   .driving .wake {
-    animation: streaks 0.88s ease-out both;
+    animation: streaks 0.91s ease-out both;
   }
 
-  .driving .lights {
-    opacity: 0.9;
+  .driving .glint {
+    animation: sweep 0.58s ease-in-out both;
   }
 }
 
@@ -96,67 +104,64 @@
   100% {
     transform: none;
   }
-  10% {
+  10%,
+  80% {
     transform: translateY(2px);
   }
-  18% {
-    transform: translateY(1px) rotate(-1.7deg);
-  }
-  79% {
-    transform: rotate(0.9deg);
-  }
-  91% {
-    transform: rotate(-0.35deg);
+  22% {
+    transform: translateY(-1.5px);
   }
 }
 
 @keyframes boost {
   0%,
-  5% {
+  4% {
     opacity: 0;
     transform: scale(0, 0.3);
   }
-  16% {
+  24% {
     opacity: 1;
-    transform: scale(0.62, 0.82);
+    transform: scale(0.5, 0.8);
   }
-  28% {
-    transform: scale(0.42, 0.62);
-  }
-  54% {
+  55% {
     opacity: 1;
-    transform: scale(1, 1.08);
+    transform: scale(1, 1.04);
   }
-  83% {
-    opacity: 0.95;
-    transform: scale(1.36, 0.82);
+  84% {
+    opacity: 0.96;
+    transform: scale(1.4, 0.84);
   }
   100% {
     opacity: 0;
-    transform: scale(0.6, 0.5);
-  }
-}
-
-@keyframes flicker {
-  from {
-    transform: scale(0.82, 0.83);
-  }
-  to {
-    transform: scale(1.05, 1.12);
+    transform: scale(1.1, 0.5);
   }
 }
 
 @keyframes streaks {
   0%,
-  34% {
+  24% {
     opacity: 0;
     transform: translateX(22px);
   }
-  65% {
-    opacity: 0.8;
+  62% {
+    opacity: 0.85;
   }
   100% {
     opacity: 0;
-    transform: translateX(-62px);
+    transform: translateX(-65px);
+  }
+}
+
+@keyframes sweep {
+  from {
+    opacity: 0;
+    transform: translateX(0);
+  }
+  42% {
+    opacity: 0.42;
+  }
+  to {
+    opacity: 0;
+    transform: translateX(180px);
   }
 }

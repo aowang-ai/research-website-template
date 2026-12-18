@@ -1,12 +1,49 @@
 "use client";
 
-import { useEffect, useState } from "react";
-import { Moon, Sun } from "lucide-react";
+import { useEffect, useRef, useState } from "react";
+import { Menu, Moon, Sun, X } from "lucide-react";
 import { sections } from "@/data/section-order";
 import { DrivingCar } from "./driving-car";
 
 export function SiteHeader() {
   const [current, setCurrent] = useState<string>("about");
+  const [menuOpen, setMenuOpen] = useState(false);
+  const menuButton = useRef<HTMLButtonElement>(null);
+  const navigation = useRef<HTMLElement>(null);
+
+  useEffect(() => {
+    if (!menuOpen) return;
+    const compact = matchMedia("(max-width: 579px)");
+    function close() {
+      setMenuOpen(false);
+    }
+    function handleOutside(event: Event) {
+      const target = event.target;
+      if (
+        target instanceof Node &&
+        !menuButton.current?.contains(target) &&
+        !navigation.current?.contains(target)
+      ) {
+        close();
+      }
+    }
+    function handleEscape(event: KeyboardEvent) {
+      if (event.key === "Escape") {
+        close();
+        menuButton.current?.focus();
+      }
+    }
+    compact.addEventListener("change", close);
+    document.addEventListener("pointerdown", handleOutside);
+    document.addEventListener("focusin", handleOutside);
+    document.addEventListener("keydown", handleEscape);
+    return () => {
+      compact.removeEventListener("change", close);
+      document.removeEventListener("pointerdown", handleOutside);
+      document.removeEventListener("focusin", handleOutside);
+      document.removeEventListener("keydown", handleEscape);
+    };
+  }, [menuOpen]);
 
   useEffect(() => {
     const targets = sections.map(({ id }) => document.getElementById(id));
@@ -41,9 +78,25 @@ export function SiteHeader() {
     <header className="masthead">
       <div className="wrap header-content">
         <DrivingCar />
-        <nav aria-label="Main">
+        <button
+          type="button"
+          className="menu-toggle"
+          ref={menuButton}
+          aria-controls="main-nav"
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen(!menuOpen)}
+        >
+          {menuOpen ? <X size={18} /> : <Menu size={18} />}
+          Menu
+        </button>
+        <nav id="main-nav" ref={navigation} aria-label="Main">
           {sections.map(({ id, label }) => (
-            <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
+            <a
+              key={id}
+              href={"#" + id}
+              onClick={() => setMenuOpen(false)}
+              aria-current={current === id ? "location" : undefined}
+            >
               {label}
             </a>
           ))}
