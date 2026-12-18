@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Github, GraduationCap, Mail } from "lucide-react";
 import { aboutMe } from "@/data/aboutme";
 import { formatMonth } from "@/data/timeline";
-import { liAuto, senseTime } from "@/data/experience";
+import { liAuto, senseTime, sjtu } from "@/data/experience";
 
 export function ProfileSection() {
   const { name, imageUrl, university, advisor, research, email, googleScholarUrl, githubUsername } =
@@ -17,15 +17,17 @@ export function ProfileSection() {
           <a className="author-name" href={advisor.url}>
             {advisor.name}
           </a>
-          . Since <time dateTime={liAuto.start}>{formatMonth(liAuto.start, "long")}</time>, I’ve
-          been interning with the <strong>{liAuto.team}</strong> team at{" "}
-          <a href={liAuto.companyUrl}>{liAuto.company}</a>.
+          . I’m also a research assistant in Prof.{" "}
+          <a className="author-name" href={sjtu.advisorUrl}>
+            {sjtu.advisor}
+          </a>
+          ’s group at <a href={sjtu.companyUrl}>{sjtu.company}</a>. Since{" "}
+          <time dateTime={liAuto.start}>{formatMonth(liAuto.start, "long")}</time>, I’ve been
+          interning with the <strong>{liAuto.team}</strong> team at{" "}
+          <a href={liAuto.companyUrl}>{liAuto.company}</a>. Previously, I was an {senseTime.title}{" "}
+          on the {senseTime.team} team at <a href={senseTime.companyUrl}>{senseTime.company}</a>.
         </p>
         <p>{research}</p>
-        <p>
-          Previously, I was an {senseTime.title} on the {senseTime.team} team at{" "}
-          <a href={senseTime.companyUrl}>{senseTime.company}</a>.
-        </p>
       </div>
       <div className="contacts">
         <a href={"mailto:" + email} title={email}>

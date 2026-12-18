@@ -20,6 +20,18 @@ export const liAuto = {
   logoUrl: "/logos/li-auto.ico",
 };
 
+export const sjtu = {
+  start: "2025-06",
+  title: "Research Assistant",
+  company: "Shanghai Jiao Tong University",
+  companyUrl: "https://www.sjtu.edu.cn/",
+  logoUrl: "/logos/sjtu.png",
+  advisor: "Zhipeng Zhang",
+  advisorUrl: "https://zhipengzhang.cn",
+  description:
+    "Motion planning with reinforcement learning and world models at the Artificial Intelligence Institute.",
+};
+
 export const senseTime = {
   start: "2024-02",
   end: "2024-08",
@@ -34,17 +46,7 @@ export const senseTime = {
 
 export const experienceData: Experience[] = [
   liAuto,
-  {
-    start: "2025-06",
-    title: "Research Assistant",
-    company: "Shanghai Jiao Tong University",
-    companyUrl: "https://www.sjtu.edu.cn/",
-    logoUrl: "/logos/sjtu.png",
-    advisor: "Zhipeng Zhang",
-    advisorUrl: "https://zhipengzhang.cn",
-    description:
-      "Motion planning with reinforcement learning and world models at the Artificial Intelligence Institute.",
-  },
+  sjtu,
   senseTime,
   {
     start: "2024-01",
