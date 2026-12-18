@@ -20,6 +20,18 @@ export const liAuto = {
   logoUrl: "/logos/li-auto.ico",
 };
 
+export const senseTime = {
+  start: "2024-02",
+  end: "2024-08",
+  title: "Algorithm Research Intern",
+  company: "SenseTime Research",
+  team: "Fundamental Vision",
+  description:
+    "Designed driving scenarios in CARLA, processed simulation data, and trained UniAD models.",
+  companyUrl: "https://www.sensetime.com",
+  logoUrl: "/logos/sensetime.png",
+};
+
 export const experienceData: Experience[] = [
   liAuto,
   {
@@ -33,16 +45,7 @@ export const experienceData: Experience[] = [
     description:
       "Motion planning with reinforcement learning and world models at the Artificial Intelligence Institute.",
   },
-  {
-    start: "2024-02",
-    end: "2024-08",
-    title: "Algorithm Research Intern",
-    company: "SenseTime Research",
-    description:
-      "Designed driving scenarios in CARLA, processed simulation data, and trained UniAD models.",
-    companyUrl: "https://www.sensetime.com",
-    logoUrl: "/logos/sensetime.png",
-  },
+  senseTime,
   {
     start: "2024-01",
     end: "2024-02",

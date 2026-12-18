@@ -2,7 +2,7 @@ import Image from "next/image";
 import { Github, GraduationCap, Mail } from "lucide-react";
 import { aboutMe } from "@/data/aboutme";
 import { formatMonth } from "@/data/timeline";
-import { liAuto } from "@/data/experience";
+import { liAuto, senseTime } from "@/data/experience";
 
 export function ProfileSection() {
   const { name, imageUrl, university, advisor, research, email, googleScholarUrl, githubUsername } =
@@ -22,6 +22,10 @@ export function ProfileSection() {
           <a href={liAuto.companyUrl}>{liAuto.company}</a>.
         </p>
         <p>{research}</p>
+        <p>
+          Previously, I was an {senseTime.title} on the {senseTime.team} team at{" "}
+          <a href={senseTime.companyUrl}>{senseTime.company}</a>.
+        </p>
       </div>
       <div className="contacts">
         <a href={"mailto:" + email} title={email}>

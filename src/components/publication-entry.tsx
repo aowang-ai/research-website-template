@@ -55,6 +55,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
     institutions,
     rank,
     codeUrl,
+    projectUrl,
     bibtex,
   } = publication;
   const isReview = paperUrl?.startsWith("https://openreview.net/forum?");
@@ -91,6 +92,12 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
             <a href={pdf}>
               <FileText />
               {arxivId ? "arXiv PDF" : "PDF"}
+            </a>
+          )}
+          {projectUrl && (
+            <a href={projectUrl}>
+              Project
+              <ArrowUpRight />
             </a>
           )}
           {codeUrl && (

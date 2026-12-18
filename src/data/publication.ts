@@ -8,6 +8,7 @@ export interface Publication {
   paperUrl?: string;
   arxivId?: string;
   codeUrl?: string;
+  projectUrl?: string;
   bibtex?: string;
   tldr?: string;
   selected?: boolean;
@@ -24,6 +25,8 @@ export interface Publication {
 export function isFirstAuthor({ authors }: Publication): boolean {
   return authors?.split(",", 1)[0].trim() === aboutMe.name;
 }
+
+const ge2eadPreprint = "https://doi.org/10.36227/techrxiv.176523315.56439138/v2";
 
 export const publicationData: Publication[] = [
   // Selected papers appear first, in the order below.
@@ -105,6 +108,26 @@ export const publicationData: Publication[] = [
   },
   {
     year: "2026",
+    conference: "IJCV",
+    status: "Accepted",
+    title: "Survey of General End-to-End Autonomous Driving: A Unified Perspective",
+    authors:
+      "Yixiang Yang, Chuanrong Han, Runhao Mao, Hanshi Wang, Zhiwen Chen, Yantai Yang, Qianli Ma, Xuesong Chen, Shaoshuai Shi, Zhipeng Zhang",
+    paperUrl: ge2eadPreprint,
+    projectUrl: "https://autolab-sai-sjtu.github.io/GE2EAD/",
+    selected: true,
+    figure: {
+      src: "/research/ge2ead.webp",
+      width: 2114,
+      height: 960,
+      alt: "Five approaches to end-to-end driving, from direct planning to using vision-language models during training or at inference.",
+      source: ge2eadPreprint,
+    },
+    tldr: "We compare vision-based, vision-language, and hybrid driving systems across more than 200 papers.",
+    institutions: ["SJTU", "DiDi Chuxing"],
+  },
+  {
+    year: "2026",
     conference: "KDD",
     selected: true,
     figure: {
@@ -175,13 +198,6 @@ export const publicationData: Publication[] = [
     conference: "IEEE TPAMI",
     title: "Typed Budgets for Object-Relational Driving World Models",
     status: "Under Review",
-  },
-  {
-    year: "",
-    conference: "",
-    title: "Survey of General End-to-End Autonomous Driving: A Unified Perspective",
-    status: "Under Review",
-    institutions: ["SJTU", "DiDi Chuxing"],
   },
   {
     year: "",
