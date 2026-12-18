@@ -1,7 +1,8 @@
+import { aboutMe } from "./aboutme";
+
 export const customMetadata = {
   title: "Zhiwen Chen | Autonomous Driving & Physical AI",
-  description:
-    "Zhiwen Chen is a Ph.D. student at HKUST and an intern on the Foundation Model Physical AI team at Li Auto. Research, publications, and open-source software for autonomous driving.",
+  description: `Zhiwen Chen is a Ph.D. student at ${aboutMe.university.name} and an intern on the Foundation Model Physical AI team at Li Auto. Research, publications, and open-source software for autonomous driving.`,
   keywords: [
     "Zhiwen Chen",
     "Autonomous Driving",

@@ -1,7 +1,10 @@
 export const aboutMe = {
   name: "Zhiwen Chen",
   imageUrl: "/photo.png",
-  university: { name: "HKUST", url: "https://hkust.edu.hk" },
+  university: {
+    name: "The Hong Kong University of Science and Technology (HKUST)",
+    url: "https://hkust.edu.hk",
+  },
   advisor: { name: "Jun Ma", url: "https://personal.hkust-gz.edu.cn/junma/index.html" },
   research:
     "I study how autonomous vehicles follow language instructions and plan their next move. My work combines driving world models, vision-language-action models, and reinforcement learning.",
