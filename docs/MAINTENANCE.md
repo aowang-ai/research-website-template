@@ -9,7 +9,7 @@
 | 个人信息 / 简介 / 联系方式 | `src/data/aboutme.ts` |
 | 页面标题、描述、关键词 | `src/data/title-description.ts` |
 | 论文和作者 | `src/data/publication.ts` |
-| 论文区的录用提示 | `src/components/publications.tsx` |
+| 论文列表和筛选 | `src/components/publications.tsx` |
 | 开源项目 | `src/data/open-source.ts` |
 | 荣誉与奖项 | `src/data/awards.ts` |
 | 经历 | `src/data/experience.ts` |
