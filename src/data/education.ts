@@ -1,12 +1,40 @@
+import { aboutMe } from "./aboutme";
+
 export interface Education {
-  year: string;
+  start: string;
+  end?: string;
   institution: string;
   degree: string;
+  logoUrl: string;
+  institutionUrl?: string;
   advisor?: string;
-  thesis?: string;
-  thesisUrl?: string;
+  advisorUrl?: string;
 }
 
 export const educationData: Education[] = [
-  // If you don't want to show education, just make the array empty.
+  {
+    start: "2026-01",
+    institution: "Hong Kong University of Science and Technology",
+    degree: "Ph.D. Student",
+    institutionUrl: aboutMe.university.url,
+    advisor: aboutMe.advisor.name,
+    advisorUrl: aboutMe.advisor.url,
+    logoUrl: "/logos/HKUST.png",
+  },
+  {
+    start: "2024-09",
+    end: "2025-09",
+    institution: "Tongji University",
+    degree: "Graduate Researcher, Vehicle Engineering",
+    institutionUrl: "https://www.tongji.edu.cn/",
+    logoUrl: "/logos/tongji.png",
+  },
+  {
+    start: "2019-09",
+    end: "2024-07",
+    institution: "Tongji University",
+    degree: "B.Eng. in Vehicle Engineering",
+    institutionUrl: "https://www.tongji.edu.cn/",
+    logoUrl: "/logos/tongji.png",
+  },
 ];

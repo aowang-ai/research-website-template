@@ -1,23 +1,18 @@
-export interface CustomMetadata {
-  title?: string;
-  description?: string;
-  keywords?: string[];
-}
-
-export const customMetadata: CustomMetadata = {
-  title: "Zhiwen Chen - Research in Autonomous Driving & Reinforcement Learning",
-  description: "Zhiwen Chen is a Ph.D. student at HKUST and Research Assistant at SJTU. His research focuses on autonomous driving, reinforcement learning, and large vision-language models for intelligent decision-making systems.",
+export const customMetadata = {
+  title: "Zhiwen Chen | Autonomous Driving & Physical AI",
+  description:
+    "Zhiwen Chen is a Ph.D. student at HKUST and an intern on the Foundation Model Physical AI team at Li Auto. Research, publications, and open-source software for autonomous driving.",
   keywords: [
     "Zhiwen Chen",
     "Autonomous Driving",
+    "Physical AI",
+    "World Models",
     "Reinforcement Learning",
-    "Large Vision-Language Models",
-    "End-to-End Driving",
+    "Vision-Language-Action Models",
     "Motion Planning",
+    "Li Auto",
     "SJTU",
     "HKUST",
     "Tongji University",
-    "Machine Learning",
-    "AI Research"
-  ]
+  ],
 };

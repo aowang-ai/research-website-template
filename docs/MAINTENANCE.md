@@ -2,21 +2,30 @@
 
 ## 更新内容
 
-所有内容都在 `src/data/` 里，改完 push 到 `main` 即自动部署：
+主要内容在 `src/data/`，推送到 `main` 后会自动部署。
 
 | 内容 | 文件 |
 |------|------|
 | 个人信息 / 简介 / 联系方式 | `src/data/aboutme.ts` |
 | 页面标题、描述、关键词 | `src/data/title-description.ts` |
-| 论文 | `src/data/publication.ts` |
+| 论文和作者 | `src/data/publication.ts` |
+| 论文区的录用提示 | `src/components/publications.tsx` |
+| 开源项目 | `src/data/open-source.ts` |
+| 荣誉与奖项 | `src/data/awards.ts` |
 | 经历 | `src/data/experience.ts` |
-| 时间线 | `src/data/timeline.ts` |
+| 按起始月份合并工作和教育记录 | `src/data/timeline.ts` |
 | 教育 | `src/data/education.ts` |
 | 新闻 | `src/data/news.ts` |
-| 作品集 | `src/data/portfolio.ts` |
+| 早期项目（默认折叠） | `src/data/portfolio.ts` |
 | 版块顺序 | `src/data/section-order.ts` |
 | 站点 URL（canonical / OG） | `src/app/layout.tsx` 的 `metadataBase`、`openGraph.url` |
 | 图片、logo | `public/`（如 `public/logos/`、`public/photo.png`） |
+
+论文按数组顺序显示。`selected: true` 表示代表作。作者之间用英文逗号加空格分隔，首位作者与 `aboutMe.name` 一致的论文会自动显示 First author 标记，并出现在一作筛选里。`Under Review` 和 `Manuscript` 会单独列在稿件区。论文原图放在 `public/research/`，用 `figure` 记录图片路径、实际宽高、图意和论文来源链接。缩略图和放大视图共用同一张完整原图。使用 OpenReview 论坛链接时，页面也会显示 PDF 入口。
+
+经历和教育的 `start` 与 `end` 用 `YYYY-MM` 格式。仍在进行的经历省略 `end`。首页的理想实习信息引用 `experience.ts` 里的 `liAuto`。
+
+开源项目在页面打开时读取 GitHub 公开仓库的 `stargazers_count`，前台标签页每 3 分钟刷新一次。网络异常时显示上次成功读取的数据，首次访问时会使用 `open-source.ts` 中有日期的 `snapshot`。更换仓库时请同步更新这份备用数据。网站不需要 GitHub 令牌。
 
 ## 静态导出的限制
 

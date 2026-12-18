@@ -1,34 +1,54 @@
 export interface Experience {
-  date: string;
+  start: string;
+  end?: string;
   title: string;
   company: string;
-  description?: string;
-  advisor?: string;
-  manager?: string;
+  logoUrl: string;
   companyUrl?: string;
+  team?: string;
+  advisor?: string;
+  advisorUrl?: string;
+  description?: string;
 }
 
+export const liAuto = {
+  start: "2026-06",
+  title: "Intern",
+  team: "Foundation Model Physical AI",
+  company: "Li Auto",
+  companyUrl: "https://www.lixiang.com/",
+  logoUrl: "/logos/li-auto.ico",
+};
+
 export const experienceData: Experience[] = [
+  liAuto,
   {
-    date: "2025.06—Present",
+    start: "2025-06",
     title: "Research Assistant",
     company: "Shanghai Jiao Tong University",
+    companyUrl: "https://www.sjtu.edu.cn/",
+    logoUrl: "/logos/sjtu.png",
+    advisor: "Zhipeng Zhang",
+    advisorUrl: "https://zhipengzhang.cn",
     description:
-      "Conducting research on automated driving motion planning methods at the Artificial Intelligence Institute. Focusing on utilizing reinforcement learning (RL) and world models instead of Mixture-of-Experts (MoE) techniques in LLMs.",
+      "Motion planning with reinforcement learning and world models at the Artificial Intelligence Institute.",
   },
   {
-    date: "2024.02—2024.08",
+    start: "2024-02",
+    end: "2024-08",
     title: "Algorithm Research Intern",
     company: "SenseTime Research",
     description:
-      "Built scenarios in the CARLA simulator to generate simulation data for the UniAD framework. Performed subsequent data processing and model training based on the generated simulation data.",
+      "Designed driving scenarios in CARLA, processed simulation data, and trained UniAD models.",
     companyUrl: "https://www.sensetime.com",
+    logoUrl: "/logos/sensetime.png",
   },
   {
-    date: "2024.01—2024.02",
+    start: "2024-01",
+    end: "2024-02",
     title: "Short-term Intern",
     company: "SAIC Volkswagen",
-    description:
-      "Gained an understanding of the EHH department's structure. Explored the applications and technical prospects of AI in intelligent driving.",
+    description: "Explored applications of AI to intelligent driving in the EHH department.",
+    logoUrl: "/logos/volkswagen.png",
   },
 ];

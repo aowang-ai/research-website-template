@@ -1,178 +1,42 @@
 import Image from "next/image";
-import {
-  Github,
-  Linkedin,
-  Mail,
-  Twitter,
-  ArrowUpRight,
-  GraduationCap,
-} from "lucide-react";
-import { AboutMe } from "@/data/aboutme";
+import { Github, GraduationCap, Mail } from "lucide-react";
+import { aboutMe } from "@/data/aboutme";
+import { formatMonth } from "@/data/timeline";
+import { liAuto } from "@/data/experience";
 
-interface ProfileSectionProps {
-  aboutMe: AboutMe;
-}
-
-export function ProfileSection({ aboutMe }: ProfileSectionProps) {
-  if (!aboutMe) {
-    return null;
-  }
-
+export function ProfileSection() {
+  const { name, imageUrl, university, advisor, research, email, googleScholarUrl, githubUsername } =
+    aboutMe;
   return (
-    <div className="md:sticky top-12 flex flex-row-reverse md:flex-col gap-4 md:space-y-8">
-      {aboutMe.imageUrl && (
-        <div className="w-1/3 md:w-full flex-shrink-0">
-          <div className="relative max-h-[45vh] md:w-[65%] aspect-[3/4]">
-            <Image
-              src={aboutMe.imageUrl}
-              alt={aboutMe.name}
-              fill
-              priority
-              className="object-cover rounded-xl"
-            />
-          </div>
-        </div>
-      )}
-      <div className="w-2/3 md:w-full">
-        <h1 className="font-serif text-3xl font-light tracking-wide mb-3">
-          {aboutMe.name}
-        </h1>
-        {aboutMe.altName && (
-          <p className="text-zinc-600 text-md leading-relaxed tracking-wide mb-6">
-            {aboutMe.altName}
-          </p>
-        )}
-        <p className="text-zinc-600 text-xs leading-relaxed tracking-wide uppercase mb-6 whitespace-pre-line">
-          {aboutMe.title}
-          {aboutMe.institution && (
-            <>
-              <br />
-              {aboutMe.institutionUrl ? (
-                <a
-                  href={aboutMe.institutionUrl}
-                  className="hover:text-zinc-900 transition-colors duration-300"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                >
-                  {aboutMe.institution}
-                </a>
-              ) : (
-                aboutMe.institution
-              )}
-            </>
-          )}
-        </p>
-        <div className="flex gap-6 mb-6">
-          {aboutMe.blogUrl && (
-            <a
-              href={aboutMe.blogUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ArrowUpRight
-                size={12}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-              <span className="tracking-wider uppercase">Blog</span>
-            </a>
-          )}
-          {aboutMe.cvUrl && (
-            <a
-              href={aboutMe.cvUrl}
-              className="group inline-flex items-center gap-2 text-xs text-zinc-500 hover:text-zinc-900 transition-colors duration-300"
-              target="_blank"
-              rel="noopener noreferrer"
-            >
-              <ArrowUpRight
-                size={12}
-                className="group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform duration-300"
-              />
-              <span className="tracking-wider uppercase">CV</span>
-            </a>
-          )}
-        </div>
-        <div className="space-y-2">
-          <a
-            href={`mailto:${aboutMe.email}`}
-            className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-            target="_blank"
-            rel="noopener noreferrer"
-          >
-            <Mail size={14} className="flex-shrink-0" />
-            {aboutMe.email}
+    <section id="about" className="profile" aria-labelledby="name">
+      <h1 id="name">{name}</h1>
+      <Image className="portrait" src={imageUrl} alt={name} priority width={208} height={228} />
+      <div className="bio">
+        <p>
+          I’m a Ph.D. student at <a href={university.url}>{university.name}</a>, advised by Prof.{" "}
+          <a className="author-name" href={advisor.url}>
+            {advisor.name}
           </a>
-          {aboutMe.secondaryEmail && (
-            <>
-              <br />
-              <a
-                href={`mailto:${aboutMe.secondaryEmail}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Mail size={14} className="flex-shrink-0" />
-                <span className="break-all">{aboutMe.secondaryEmail}</span>
-              </a>
-            </>
-          )}
-          {aboutMe.googleScholarUrl && (
-            <>
-              <br />
-              <a
-                href={aboutMe.googleScholarUrl}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <GraduationCap size={14} />
-                Google Scholar
-              </a>
-            </>
-          )}
-          {aboutMe.twitterUsername && (
-            <>
-              <br />
-              <a
-                href={`https://twitter.com/${aboutMe.twitterUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Twitter size={14} />@{aboutMe.twitterUsername}
-              </a>
-            </>
-          )}
-          {aboutMe.githubUsername && (
-            <>
-              <br />
-              <a
-                href={`https://github.com/${aboutMe.githubUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Github size={14} />
-                github.com/{aboutMe.githubUsername}
-              </a>
-            </>
-          )}
-          {aboutMe.linkedinUsername && (
-            <>
-              <br />
-              <a
-                href={`https://www.linkedin.com/in/${aboutMe.linkedinUsername}`}
-                className="inline-flex items-center gap-2 text-sm text-zinc-600 hover:text-zinc-900 transition-colors"
-                target="_blank"
-                rel="noopener noreferrer"
-              >
-                <Linkedin size={14} />
-                linkedin.com/in/{aboutMe.linkedinUsername}
-              </a>
-            </>
-          )}
-        </div>
+          . Since <time dateTime={liAuto.start}>{formatMonth(liAuto.start, "long")}</time>, I’ve
+          been interning with the <strong>{liAuto.team}</strong> team at{" "}
+          <a href={liAuto.companyUrl}>{liAuto.company}</a>.
+        </p>
+        <p>{research}</p>
       </div>
-    </div>
+      <div className="contacts">
+        <a href={"mailto:" + email} title={email}>
+          <Mail />
+          Email
+        </a>
+        <a href={googleScholarUrl}>
+          <GraduationCap />
+          Google Scholar
+        </a>
+        <a href={"https://github.com/" + githubUsername}>
+          <Github />
+          GitHub
+        </a>
+      </div>
+    </section>
   );
 }
