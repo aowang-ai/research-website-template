@@ -10,7 +10,7 @@ export const projects = [
   },
   {
     name: "Token-Diet",
-    snapshot: { stars: 22, date: "2026-12-18" },
+    snapshot: { stars: 23, date: "2026-12-18" },
     repo: "https://github.com/Andrea010725/tokendiet",
     url: "https://andrea010725.github.io/tokendiet/",
     linkLabel: "Project page",

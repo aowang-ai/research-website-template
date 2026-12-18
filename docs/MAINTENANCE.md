@@ -21,7 +21,7 @@
 | 站点 URL（canonical / OG） | `src/app/layout.tsx` 的 `metadataBase`、`openGraph.url` |
 | 图片、logo | `public/`（如 `public/logos/`、`public/photo.png`） |
 
-论文按数组顺序显示。`selected: true` 表示代表作。作者之间用英文逗号加空格分隔，首位作者与 `aboutMe.name` 一致的论文会自动显示 First author 标记，并出现在一作筛选里。`Under Review` 和 `Manuscript` 会单独列在稿件区。论文原图放在 `public/research/`，用 `figure` 记录图片路径、实际宽高、图意和论文来源链接。缩略图和放大视图共用同一张完整原图。使用 OpenReview 论坛链接时，页面也会显示 PDF 入口。
+论文按数组顺序显示。`selected: true` 表示代表作。作者之间用英文逗号加空格分隔，首位作者与 `aboutMe.name` 一致的论文会自动显示 First author 标记，并出现在一作筛选里。`Under Review` 和 `Manuscript` 会单独列在稿件区。论文原图放在 `public/research/`，用 `figure` 记录图片路径、实际宽高、图意和论文来源链接。缩略图和放大视图共用同一张完整原图。如果 OpenReview 论文已有公开预印本，填入 `arxivId` 后，标题和 PDF 会指向 arXiv，同时保留 OpenReview 论坛入口。
 
 经历和教育的 `start` 与 `end` 用 `YYYY-MM` 格式。仍在进行的经历省略 `end`。首页的理想实习信息引用 `experience.ts` 里的 `liAuto`。
 

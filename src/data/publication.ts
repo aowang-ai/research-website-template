@@ -6,6 +6,7 @@ export interface Publication {
   title: string;
   authors?: string;
   paperUrl?: string;
+  arxivId?: string;
   codeUrl?: string;
   bibtex?: string;
   tldr?: string;
@@ -51,6 +52,7 @@ export const publicationData: Publication[] = [
     title: "Cartender: Verifiable Language-Conditioned Driving by Learning the Drives Not Taken",
     authors: "Zhiwen Chen, Benjin Zhu, Xie Yan, Jun Ma",
     paperUrl: "https://openreview.net/forum?id=f98IzBjdsa",
+    arxivId: "2610.26390",
     status: "Accepted",
     selected: true,
     figure: {
@@ -58,7 +60,7 @@ export const publicationData: Publication[] = [
       width: 1400,
       height: 674,
       alt: "Cartender tests how a change in instructions affects driving behavior in the same scene.",
-      source: "https://openreview.net/pdf?id=f98IzBjdsa#page=2",
+      source: "https://arxiv.org/pdf/2610.26390v2#page=2",
     },
     tldr: "Cartender uses alternative paths in a scene to teach cars to follow driving instructions.",
   },
@@ -69,6 +71,7 @@ export const publicationData: Publication[] = [
     authors:
       "Yixiang Yang, Lizhong Zhang, Xingyu Zhang, Zhiwen Chen, Jie Ling, Qiankun Yu, Xingliang Liu, Yang Lei, Zhipeng Zhang",
     paperUrl: "https://openreview.net/forum?id=6ISCyimm6T",
+    arxivId: "2611.00044",
     status: "Accepted",
     selected: true,
     figure: {
@@ -88,6 +91,7 @@ export const publicationData: Publication[] = [
     authors:
       "Zihan You, Zehua Fan, Wenqi Lyu, Aoqi Wang, Ni Wang, Yifei Yang, Linge Zhao, Huan Li, Sining Ang, Yuguang Yang, Jueyu Chen, Xiangyu Li, Jieyuan Pei, Yuxin Wang, Zhiwen Chen, Jiaqi Li, Wenxuan Song, Yanyuan Qiao, Benjin Zhu, Haoang Li, Yan Wang",
     paperUrl: "https://openreview.net/forum?id=lrLgeMycax",
+    arxivId: "2610.16634",
     status: "Accepted",
     selected: true,
     figure: {

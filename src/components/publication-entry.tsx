@@ -46,6 +46,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
     conference,
     year,
     paperUrl,
+    arxivId,
     status,
     tldr,
     figure,
@@ -58,7 +59,10 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
   } = publication;
   const isReview = paperUrl?.startsWith("https://openreview.net/forum?");
   const label = isReview ? "OpenReview" : "Paper";
-  const pdf = isReview && paperUrl?.replace("/forum?", "/pdf?");
+  const titleUrl = arxivId ? "https://arxiv.org/abs/" + arxivId : paperUrl;
+  const pdf = arxivId
+    ? "https://arxiv.org/pdf/" + arxivId
+    : isReview && paperUrl?.replace("/forum?", "/pdf?");
   const venue = [conference, year].filter(Boolean).join(" ");
   const published = status === "Accepted" || status === "Oral";
 
@@ -73,7 +77,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
           {!published && <span>{status}</span>}
           {status === "Oral" && <span className="oral">Oral</span>}
         </div>
-        <h3>{paperUrl ? <a href={paperUrl}>{title}</a> : title}</h3>
+        <h3>{titleUrl ? <a href={titleUrl}>{title}</a> : title}</h3>
         {authors && <AuthorList authors={authors} />}
         {tldr && <p className="summary">{tldr}</p>}
         <div className="resource-links">
@@ -86,7 +90,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
           {pdf && (
             <a href={pdf}>
               <FileText />
-              PDF
+              {arxivId ? "arXiv PDF" : "PDF"}
             </a>
           )}
           {codeUrl && (
