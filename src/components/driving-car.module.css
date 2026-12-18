@@ -1,5 +1,5 @@
 .lane {
-  --car-width: clamp(82px, 11vw, 102px);
+  --car-width: clamp(76px, 9vw, 88px);
   --shoulder: clamp(28px, 50vw - 474px, 85px);
   position: relative;
   flex: 1;
@@ -31,6 +31,7 @@
 }
 
 .car {
+  color: var(--ink);
   flex: none;
   width: min(var(--car-width), 100% - var(--shoulder));
   margin-left: var(--shoulder);
@@ -42,31 +43,25 @@
   overflow: visible;
 }
 
-.rim {
+.car defs {
+  color: var(--accent);
+}
+
+.trail {
+  opacity: 0;
   transform-origin: 0 0;
 }
 
-.exhaust,
-.glint,
-.lights {
-  opacity: 0;
-}
-
-.lane > a:is(:focus-visible, :active) .lights,
-.driving .lights {
-  opacity: 0.95;
-}
-
-@media (hover: hover) {
-  .lane > a:hover .lights {
-    opacity: 0.95;
+@media (prefers-reduced-motion: reduce) {
+  .lane > a:is(:hover, :focus-visible, :active) .car {
+    color: var(--accent);
   }
 }
 
 @media (max-width: 680px) {
   .lane {
     --shoulder: 18px;
-    --car-width: 82px;
+    --car-width: 76px;
     margin-right: 8px;
   }
 }
@@ -74,94 +69,6 @@
 @media (max-width: 579px) {
   .lane {
     --shoulder: 16px;
-    --car-width: 90px;
-  }
-}
-
-@media (prefers-reduced-motion: no-preference) {
-  .driving .shell {
-    animation: suspension 1.8s ease-in-out;
-  }
-
-  .driving .exhaust {
-    transform-origin: 13px 64px;
-    animation: boost 0.91s ease-out both;
-  }
-
-  .driving .wake {
-    animation: streaks 0.91s ease-out both;
-  }
-
-  .driving .glint {
-    animation: sweep 0.58s ease-in-out both;
-  }
-}
-
-@keyframes suspension {
-  0%,
-  44%,
-  57%,
-  100% {
-    transform: none;
-  }
-  10%,
-  80% {
-    transform: translateY(2px);
-  }
-  22% {
-    transform: translateY(-1.5px);
-  }
-}
-
-@keyframes boost {
-  0%,
-  4% {
-    opacity: 0;
-    transform: scale(0, 0.3);
-  }
-  24% {
-    opacity: 1;
-    transform: scale(0.5, 0.8);
-  }
-  55% {
-    opacity: 1;
-    transform: scale(1, 1.04);
-  }
-  84% {
-    opacity: 0.96;
-    transform: scale(1.4, 0.84);
-  }
-  100% {
-    opacity: 0;
-    transform: scale(1.1, 0.5);
-  }
-}
-
-@keyframes streaks {
-  0%,
-  24% {
-    opacity: 0;
-    transform: translateX(22px);
-  }
-  62% {
-    opacity: 0.85;
-  }
-  100% {
-    opacity: 0;
-    transform: translateX(-65px);
-  }
-}
-
-@keyframes sweep {
-  from {
-    opacity: 0;
-    transform: translateX(0);
-  }
-  42% {
-    opacity: 0.42;
-  }
-  to {
-    opacity: 0;
-    transform: translateX(180px);
+    --car-width: 80px;
   }
 }
