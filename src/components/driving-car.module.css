@@ -52,6 +52,14 @@
 
 @media (max-width: 680px) {
   .lane {
+    --shoulder: 18px;
+    --car-width: clamp(66px, 100vw - 394px, 78px);
+    margin-right: 8px;
+  }
+}
+
+@media (max-width: 459px) {
+  .lane {
     display: none;
   }
 }
