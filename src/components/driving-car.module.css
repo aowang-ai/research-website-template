@@ -1,0 +1,154 @@
+.lane {
+  --car-width: clamp(82px, 11vw, 114px);
+  --shoulder: clamp(28px, 50vw - 474px, 85px);
+  position: relative;
+  flex: 1;
+  margin-right: 16px;
+}
+
+.lane > a {
+  display: block;
+  width: min(100%, var(--car-width));
+  height: 50px;
+  border-radius: 6px;
+}
+
+/* Leave space behind the tailpipe and fade out well before the navigation. */
+.track {
+  position: absolute;
+  inset: 0 0 0 calc(-1 * var(--shoulder));
+  display: flex;
+  align-items: center;
+  overflow: hidden;
+  pointer-events: none;
+  mask-image: linear-gradient(to right, transparent, black 9%, black 90%, transparent);
+}
+
+.car {
+  flex: none;
+  width: min(var(--car-width), 100% - var(--shoulder));
+  margin-left: var(--shoulder);
+}
+
+.car svg {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.rim {
+  transform-origin: 0 0;
+}
+
+.wake,
+.exhaust,
+.lights {
+  opacity: 0;
+}
+
+.lane > a:is(:hover, :focus-visible) .lights {
+  opacity: 0.9;
+}
+
+@media (max-width: 680px) {
+  .lane {
+    display: none;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .driving .shell {
+    transform-origin: 55px 70px;
+    animation: suspension 1.8s ease-in-out;
+  }
+
+  .driving .exhaust {
+    transform-origin: 10px 67px;
+    animation: boost 0.88s ease-out both;
+  }
+
+  .driving .flame {
+    transform-origin: 10px 67px;
+    animation: flicker 0.105s ease-in-out 9 alternate;
+  }
+
+  .driving .wake {
+    animation: streaks 0.88s ease-out both;
+  }
+
+  .driving .lights {
+    opacity: 0.9;
+  }
+}
+
+@keyframes suspension {
+  0%,
+  44%,
+  57%,
+  100% {
+    transform: none;
+  }
+  10% {
+    transform: translateY(2px);
+  }
+  18% {
+    transform: translateY(1px) rotate(-1.7deg);
+  }
+  79% {
+    transform: rotate(0.9deg);
+  }
+  91% {
+    transform: rotate(-0.35deg);
+  }
+}
+
+@keyframes boost {
+  0%,
+  5% {
+    opacity: 0;
+    transform: scale(0, 0.3);
+  }
+  16% {
+    opacity: 1;
+    transform: scale(0.62, 0.82);
+  }
+  28% {
+    transform: scale(0.42, 0.62);
+  }
+  54% {
+    opacity: 1;
+    transform: scale(1, 1.08);
+  }
+  83% {
+    opacity: 0.95;
+    transform: scale(1.36, 0.82);
+  }
+  100% {
+    opacity: 0;
+    transform: scale(0.6, 0.5);
+  }
+}
+
+@keyframes flicker {
+  from {
+    transform: scale(0.82, 0.83);
+  }
+  to {
+    transform: scale(1.05, 1.12);
+  }
+}
+
+@keyframes streaks {
+  0%,
+  34% {
+    opacity: 0;
+    transform: translateX(22px);
+  }
+  65% {
+    opacity: 0.8;
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(-62px);
+  }
+}

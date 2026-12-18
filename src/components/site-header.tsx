@@ -40,9 +40,7 @@ export function SiteHeader() {
   return (
     <header className="masthead">
       <div className="wrap header-content">
-        <a className="brand" href="#about" aria-label="Zhiwen Chen, home">
-          <DrivingCar />
-        </a>
+        <DrivingCar />
         <nav aria-label="Main">
           {sections.map(({ id, label }) => (
             <a key={id} href={"#" + id} aria-current={current === id ? "location" : undefined}>
