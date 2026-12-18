@@ -27,7 +27,9 @@ export function ProfileSection() {
           <a href={liAuto.companyUrl}>{liAuto.company}</a>. Previously, I was an {senseTime.title}{" "}
           on the {senseTime.team} team at <a href={senseTime.companyUrl}>{senseTime.company}</a>.
         </p>
-        <p>{research}</p>
+        <p>
+          {research} {aboutMe.service}
+        </p>
       </div>
       <div className="contacts">
         <a href={"mailto:" + email} title={email}>

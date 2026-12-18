@@ -22,7 +22,6 @@ function Experience() {
           <TimelineEntry key={item.organization + item.start} item={item} />
         ))}
       </ul>
-      <p className="service">{aboutMe.service}</p>
       {portfolioData.length > 0 && (
         <details className="archive">
           <summary>
