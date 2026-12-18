@@ -1,5 +1,5 @@
 .lane {
-  --car-width: clamp(76px, 9vw, 88px);
+  --car-width: clamp(80px, 10vw, 102px);
   --shoulder: clamp(28px, 50vw - 474px, 85px);
   position: relative;
   flex: 1;
@@ -31,7 +31,6 @@
 }
 
 .car {
-  color: var(--ink);
   flex: none;
   width: min(var(--car-width), 100% - var(--shoulder));
   margin-left: var(--shoulder);
@@ -43,25 +42,34 @@
   overflow: visible;
 }
 
-.car defs {
-  color: var(--accent);
-}
-
+.vanes,
 .trail {
-  opacity: 0;
   transform-origin: 0 0;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .lane > a:is(:hover, :focus-visible, :active) .car {
-    color: var(--accent);
+.trail,
+.pulse {
+  opacity: 0;
+}
+
+.headlamp {
+  opacity: 0.16;
+}
+
+.lane > a:is(:focus-visible, :active) .headlamp {
+  opacity: 1;
+}
+
+@media (hover: hover) {
+  .lane > a:hover .headlamp {
+    opacity: 1;
   }
 }
 
 @media (max-width: 680px) {
   .lane {
     --shoulder: 18px;
-    --car-width: 76px;
+    --car-width: 80px;
     margin-right: 8px;
   }
 }
@@ -69,6 +77,6 @@
 @media (max-width: 579px) {
   .lane {
     --shoulder: 16px;
-    --car-width: 80px;
+    --car-width: 90px;
   }
 }
