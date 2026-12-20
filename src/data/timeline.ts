@@ -1,10 +1,11 @@
-import { experienceData } from "./experience";
+import { internships, researchPositions, type Experience } from "./experience";
 import { educationData } from "./education";
 
 export interface TimelineItem {
   start: string;
   end?: string;
   title: string;
+  team?: string;
   organization: string;
   logoUrl: string;
   url?: string;
@@ -13,13 +14,10 @@ export interface TimelineItem {
   advisorUrl?: string;
 }
 
-// Each role is maintained once, in experience.ts or education.ts.
-const positions = experienceData.map(({ company, companyUrl, team, title, ...rest }) => ({
-  ...rest,
-  organization: company,
-  url: companyUrl,
-  title: team ? title + ", " + team : title,
-}));
+function position({ company, companyUrl, ...rest }: Experience): TimelineItem {
+  return { ...rest, organization: company, url: companyUrl };
+}
+
 const degrees = educationData.map(({ institution, institutionUrl, degree, ...rest }) => ({
   ...rest,
   organization: institution,
@@ -35,6 +33,9 @@ export function formatMonth(date: string, month: "long" | "short" = "short") {
   });
 }
 
-export const timelineData: TimelineItem[] = [...positions, ...degrees].sort((a, b) =>
-  b.start.localeCompare(a.start),
-);
+function newestFirst(a: TimelineItem, b: TimelineItem) {
+  return b.start.localeCompare(a.start);
+}
+
+export const academicTimeline = [...degrees, ...researchPositions.map(position)].sort(newestFirst);
+export const internshipTimeline = internships.map(position).sort(newestFirst);

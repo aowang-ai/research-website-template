@@ -44,9 +44,10 @@ export const senseTime = {
   logoUrl: "/logos/sensetime.png",
 };
 
-export const experienceData: Experience[] = [
+export const researchPositions: Experience[] = [sjtu];
+
+export const internships: Experience[] = [
   liAuto,
-  sjtu,
   senseTime,
   {
     start: "2024-01",

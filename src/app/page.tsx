@@ -5,23 +5,19 @@ import { Publications } from "@/components/publications";
 import { Awards } from "@/components/awards";
 import { OpenSource } from "@/components/open-source";
 import { PortfolioEntry } from "@/components/portfolio-entry";
-import { TimelineEntry } from "@/components/timeline-entry";
-import { NewsEntry } from "@/components/news-entry";
-import { timelineData } from "@/data/timeline";
+import { Timelines } from "@/components/timeline-entry";
+import { News } from "@/components/news-entry";
 import { portfolioData } from "@/data/portfolio";
 import { newsData } from "@/data/news";
 import { aboutMe } from "@/data/aboutme";
 import { sections } from "@/data/section-order";
 
+const visibleSections = sections.filter(({ id }) => id !== "news" || newsData.length > 0);
+
 function Experience() {
   return (
     <section className="section" id="experience" aria-labelledby="experience-heading">
-      <h2 id="experience-heading">Experience &amp; Education</h2>
-      <ul>
-        {timelineData.map((item) => (
-          <TimelineEntry key={item.organization + item.start} item={item} />
-        ))}
-      </ul>
+      <Timelines />
       {portfolioData.length > 0 && (
         <details className="archive">
           <summary>
@@ -38,6 +34,7 @@ function Experience() {
 
 const content = {
   about: ProfileSection,
+  news: News,
   publications: Publications,
   "open-source": OpenSource,
   experience: Experience,
@@ -50,20 +47,12 @@ export default function Home() {
       <a className="skip" href="#publications">
         Skip to publications
       </a>
-      <SiteHeader />
+      <SiteHeader sections={visibleSections} />
       <main className="wrap">
-        {sections.map(({ id }) => {
+        {visibleSections.map(({ id }) => {
           const Section = content[id];
           return <Section key={id} />;
         })}
-        {newsData.length > 0 && (
-          <section className="section">
-            <h2>News</h2>
-            {newsData.map((news) => (
-              <NewsEntry key={news.title} news={news} />
-            ))}
-          </section>
-        )}
       </main>
       <footer className="wrap">
         <div>

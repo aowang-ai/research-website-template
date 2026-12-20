@@ -68,7 +68,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
   const published = status === "Accepted" || status === "Oral";
 
   return (
-    <article className={"paper" + (figure ? "" : " compact")}>
+    <article id={publication.id} className={"paper" + (figure ? "" : " compact")}>
       {figure && <PaperFigure figure={figure} />}
       <div className="paper-content">
         <div className="paper-meta">

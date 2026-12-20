@@ -1,6 +1,7 @@
 import { aboutMe } from "./aboutme";
 
 export interface Publication {
+  id?: string;
   year: string;
   conference: string;
   title: string;
@@ -31,6 +32,7 @@ const ge2eadPreprint = "https://doi.org/10.36227/techrxiv.176523315.56439138/v2"
 export const publicationData: Publication[] = [
   // Selected papers appear first, in the order below.
   {
+    id: "iac",
     year: "2027",
     conference: "ICLR",
     title:
@@ -50,6 +52,7 @@ export const publicationData: Publication[] = [
     tldr: "IAC measures how closely the motion in a model’s imagined video matches its planned trajectory.",
   },
   {
+    id: "cartender",
     year: "2027",
     conference: "ICLR",
     title: "Cartender: Verifiable Language-Conditioned Driving by Learning the Drives Not Taken",
@@ -107,6 +110,7 @@ export const publicationData: Publication[] = [
     tldr: "Language2Drive tests whether a vehicle’s actions match the passenger’s instructions.",
   },
   {
+    id: "ge2ead",
     year: "2026",
     conference: "IJCV",
     status: "Accepted",
@@ -127,6 +131,7 @@ export const publicationData: Publication[] = [
     institutions: ["SJTU", "DiDi Chuxing"],
   },
   {
+    id: "cityweave",
     year: "2026",
     conference: "KDD",
     selected: true,

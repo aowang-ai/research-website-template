@@ -2,10 +2,10 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Menu, Moon, Sun, X } from "lucide-react";
-import { sections } from "@/data/section-order";
+import type { sections as siteSections } from "@/data/section-order";
 import { DrivingCar } from "./driving-car";
 
-export function SiteHeader() {
+export function SiteHeader({ sections }: { sections: (typeof siteSections)[number][] }) {
   const [current, setCurrent] = useState<string>("about");
   const [menuOpen, setMenuOpen] = useState(false);
   const menuButton = useRef<HTMLButtonElement>(null);
@@ -62,7 +62,7 @@ export function SiteHeader() {
       window.removeEventListener("scroll", trackSection);
       window.removeEventListener("resize", trackSection);
     };
-  }, []);
+  }, [sections]);
 
   function toggleTheme() {
     const root = document.documentElement;

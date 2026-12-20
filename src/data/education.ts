@@ -14,7 +14,7 @@ export interface Education {
 export const educationData: Education[] = [
   {
     start: "2026-01",
-    institution: "Hong Kong University of Science and Technology",
+    institution: "The Hong Kong University of Science and Technology",
     degree: "Ph.D. Student",
     institutionUrl: aboutMe.university.url,
     advisor: aboutMe.advisor.name,
