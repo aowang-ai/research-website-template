@@ -16,6 +16,13 @@ function Updates({ items }: { items: NewsItem[] }) {
             {content.map((part) => {
               if (typeof part === "string") return part;
               if ("venue" in part) return <strong key={part.venue}>{part.venue}</strong>;
+              if ("role" in part) {
+                return (
+                  <span key={part.role} className="first-author">
+                    {part.role}
+                  </span>
+                );
+              }
               return (
                 <a key={part.href} href={part.href}>
                   {part.label}

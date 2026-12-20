@@ -4,7 +4,9 @@ import { skydive, tokenDiet } from "./open-source";
 export interface NewsItem {
   date: string;
   kind: "conference" | "code" | "journal" | "internship" | "talk";
-  content: (string | { label: string; href: string } | { venue: string })[];
+  content: (
+    string | { label: string; href: string } | { venue: string } | { role: "first author" }
+  )[];
 }
 
 // Newest first. Dates are months of public updates, not conference dates.
@@ -15,7 +17,9 @@ export const newsData: NewsItem[] = [
     content: [
       "Four papers accepted at ",
       { venue: "ICLR 2027" },
-      "! I’m first author on ",
+      "! I’m ",
+      { role: "first author" },
+      " on ",
       { label: "IAC", href: "#iac" },
       " and ",
       { label: "Cartender", href: "#cartender" },
