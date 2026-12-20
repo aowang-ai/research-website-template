@@ -1,33 +1,30 @@
-import { BriefcaseBusiness, ChevronDown, CodeXml, FileText, Presentation } from "lucide-react";
+import { ChevronDown } from "lucide-react";
 import { newsData, type NewsItem } from "@/data/news";
 import { formatMonth } from "@/data/timeline";
+import { NewsIcon } from "./news-icon";
 
-const icons = { paper: FileText, code: CodeXml, internship: BriefcaseBusiness, talk: Presentation };
 const recentCount = 3;
 
 function Updates({ items }: { items: NewsItem[] }) {
   return (
     <ul className="news-list">
-      {items.map(({ date, kind, content }, index) => {
-        const Icon = icons[kind];
-        return (
-          <li key={index}>
-            <time dateTime={date}>{formatMonth(date)}</time>
-            <Icon size={17} aria-hidden="true" />
-            <p>
-              {content.map((part) =>
-                typeof part === "string" ? (
-                  part
-                ) : (
-                  <a key={part.href} href={part.href}>
-                    {part.label}
-                  </a>
-                ),
-              )}
-            </p>
-          </li>
-        );
-      })}
+      {items.map(({ date, kind, content }, index) => (
+        <li key={index} data-kind={kind}>
+          <time dateTime={date}>{formatMonth(date)}</time>
+          <NewsIcon kind={kind} />
+          <p>
+            {content.map((part) =>
+              typeof part === "string" ? (
+                part
+              ) : (
+                <a key={part.href} href={part.href}>
+                  {part.label}
+                </a>
+              ),
+            )}
+          </p>
+        </li>
+      ))}
     </ul>
   );
 }

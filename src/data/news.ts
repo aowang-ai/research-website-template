@@ -3,7 +3,7 @@ import { skydive, tokenDiet } from "./open-source";
 
 export interface NewsItem {
   date: string;
-  kind: "paper" | "code" | "internship" | "talk";
+  kind: "conference" | "code" | "journal" | "internship" | "talk";
   content: (string | { label: string; href: string })[];
 }
 
@@ -11,9 +11,9 @@ export interface NewsItem {
 export const newsData: NewsItem[] = [
   {
     date: "2026-12",
-    kind: "paper",
+    kind: "conference",
     content: [
-      "ICLR 2027 accepted four of our papers. I’m the first author of ",
+      "Four papers accepted at ICLR 2027! I’m first author on ",
       { label: "IAC", href: "#iac" },
       " and ",
       { label: "Cartender", href: "#cartender" },
@@ -24,7 +24,7 @@ export const newsData: NewsItem[] = [
     date: "2026-12",
     kind: "code",
     content: [
-      "I open-sourced ",
+      "I’ve open-sourced ",
       { label: skydive.name, href: skydive.repo },
       " for real-time driving assistance and ",
       { label: tokenDiet.name, href: tokenDiet.repo },
@@ -33,18 +33,18 @@ export const newsData: NewsItem[] = [
   },
   {
     date: "2026-10",
-    kind: "paper",
+    kind: "journal",
     content: [
-      "IJCV accepted our ",
+      "Our ",
       { label: "survey of end-to-end autonomous driving", href: "#ge2ead" },
-      ", covering over 200 papers.",
+      " was accepted by IJCV! It covers over 200 papers.",
     ],
   },
   {
     date: liAuto.start,
     kind: "internship",
     content: [
-      "I joined ",
+      "I’m thrilled to join ",
       { label: liAuto.company, href: liAuto.companyUrl },
       " as an intern on the " + liAuto.team + " team.",
     ],
@@ -54,7 +54,7 @@ export const newsData: NewsItem[] = [
     kind: "talk",
     content: [
       { label: "CityWeave", href: "#cityweave" },
-      " was selected for an oral presentation at KDD 2026.",
+      " was selected for an oral presentation at KDD 2026!",
     ],
   },
 ];
