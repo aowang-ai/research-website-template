@@ -5,6 +5,8 @@ export interface Education {
   end?: string;
   institution: string;
   degree: string;
+  shortName: string;
+  shortTitle?: string;
   logoUrl: string;
   institutionUrl?: string;
   advisor?: string;
@@ -15,6 +17,7 @@ export const educationData: Education[] = [
   {
     start: "2026-01",
     institution: "The Hong Kong University of Science and Technology",
+    shortName: "HKUST",
     degree: "Ph.D. Student",
     institutionUrl: aboutMe.university.url,
     advisor: aboutMe.advisor.name,
@@ -25,7 +28,9 @@ export const educationData: Education[] = [
     start: "2024-09",
     end: "2025-09",
     institution: "Tongji University",
+    shortName: "Tongji",
     degree: "Graduate Researcher, Vehicle Engineering",
+    shortTitle: "Graduate Researcher",
     institutionUrl: "https://www.tongji.edu.cn/",
     logoUrl: "/logos/tongji.png",
   },
@@ -33,7 +38,9 @@ export const educationData: Education[] = [
     start: "2019-09",
     end: "2024-07",
     institution: "Tongji University",
+    shortName: "Tongji",
     degree: "B.Eng. in Vehicle Engineering",
+    shortTitle: "B.Eng.",
     institutionUrl: "https://www.tongji.edu.cn/",
     logoUrl: "/logos/tongji.png",
   },

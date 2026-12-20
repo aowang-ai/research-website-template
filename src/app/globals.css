@@ -247,79 +247,65 @@ small { display: block; color: var(--muted); font-size: 13px; margin-top: 8px; }
 .projects p { margin: 8px 0 16px; font-size: 15px; line-height: 1.62; }
 .projects .resource-links { margin-top: auto; }
 /* Education, research and internships */
-.experience-header, .timeline-label {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-}
+.experience-header { display: flex; justify-content: space-between; align-items: center; }
 .timeline-group { padding-block: 11px 12px; }
 .timeline-group + .timeline-group { border-top: 1px solid var(--hairline); }
-.timeline-label { min-height: 32px; margin-bottom: 7px; }
-.timeline-label h3 { display: flex; align-items: center; gap: 9px; font-size: 17px; letter-spacing: -.015em; }
-.timeline-label h3 svg { color: var(--accent); }
-.timeline-controls { display: flex; }
-.timeline-controls button { display: grid; place-items: center; width: 40px; height: 40px; color: var(--accent); }
-.timeline-controls button:disabled { opacity: .35; cursor: default; }
-.timeline-controls button:enabled:hover { border-radius: 50%; background: var(--accent-bg); }
-.timeline {
-  display: grid;
-  grid-auto-flow: column;
-  grid-auto-columns: minmax(0, 1fr);
-  align-items: start;
-  overflow-x: auto;
-  scroll-snap-type: x mandatory;
-  overscroll-behavior-x: contain;
-  scrollbar-width: thin;
-  scrollbar-color: var(--line) transparent;
+.timeline-label {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  min-height: 32px;
+  margin-bottom: 7px;
+  font-size: 17px;
+  letter-spacing: -.015em;
 }
+.timeline-label svg { color: var(--accent); }
+.timeline { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); }
 .position {
-  scroll-snap-align: start;
-  padding: 3px 9px 5px;
+  --space: 9px;
+  padding: 3px var(--space) 5px;
   text-align: center;
   text-wrap: balance;
   font-size: 13.5px;
   line-height: 1.5;
 }
-.milestone { display: flex; align-items: center; gap: 14px; }
-.position .milestone { margin: 0 -9px 8px; }
+.milestone { display: flex; align-items: center; gap: 14px; margin: 0 calc(-1 * var(--space)) 8px; }
 .milestone::before, .milestone::after { content: ""; flex: 1; height: 1px; background: var(--line); }
 .position:first-child .milestone::before, .position:last-child .milestone::after { visibility: hidden; }
 .milestone img { width: auto; height: 36px; max-width: 58px; object-fit: contain; }
 [data-theme="dark"] .milestone img { background: #fff; border-radius: 5px; padding: 2px; }
-.position h4 { color: var(--ink); font-size: 15.5px; line-height: 1.32; margin: 5px 0 3px; letter-spacing: -.012em; font-weight: 620; }
+.timeline-group h4 { color: var(--ink); font-size: 15.5px; line-height: 1.32; margin: 5px 0 3px; letter-spacing: -.012em; font-weight: 620; }
 .position .date { font-size: 12.5px; white-space: nowrap; }
-.date span { color: var(--accent); font-weight: 540; }
-.position p a { white-space: nowrap; }
+.end-date span { color: var(--accent); font-weight: 540; }
+.timeline-group p a { white-space: nowrap; }
 .previous-project h3 { font-size: 16.5px; line-height: 1.4; margin-bottom: 3px; letter-spacing: -.01em; }
 .role-detail, .date { color: var(--muted); font-size: 13.5px; }
 .role-detail { margin-top: 6px; }
-.timeline-picker, .timeline-group[data-details="false"] .role-detail { display: none; }
 .date { font-variant-numeric: tabular-nums; }
-@media (max-width: 939px) {
-  .timeline { grid-auto-columns: 33.333333%; }
+.position-short, .timeline-details { display: none; }
+@media (scripting: enabled) {
+  .timelines[data-details="false"] :is(.role-detail, .timeline-details) { display: none; }
 }
-@media (max-width: 699px) {
-  .timeline { grid-auto-columns: 50%; }
-}
-@media (max-width: 459px) {
-  .timeline { grid-auto-columns: 100%; }
-}
-@media (max-width: 459px), (scripting: none) {
+@media (scripting: none) {
   .experience-header button { display: none; }
-  .timeline-group[data-details="false"] .role-detail { display: block; }
 }
-@media (max-width: 459px) and (scripting: enabled) {
-  .timeline { scrollbar-width: none; }
-  .position .milestone, .timeline-group .position[data-active="false"] .role-detail { display: none; }
-  .timeline-picker { display: flex; margin: 2px 0 6px; }
-  .timeline-picker .milestone { flex: 1; gap: 5px; align-items: flex-start; }
-  .timeline-picker .milestone::before, .timeline-picker .milestone::after { margin-top: 20px; }
-  .timeline-picker .milestone:first-child::before, .timeline-picker .milestone:last-child::after { visibility: hidden; }
-  .timeline-picker button { display: grid; place-items: center; min-width: 46px; padding: 5px 0; font-weight: 540; color: var(--muted); font-size: 12px; }
-  .timeline-picker img { height: 30px; max-width: 47px; margin-bottom: 3px; }
-  .timeline-picker [aria-pressed="false"] img { opacity: .64; }
-  .timeline-picker [aria-pressed="true"] { color: var(--accent); font-weight: 650; }
-  .timeline-picker [aria-pressed="true"] span { box-shadow: 0 2px var(--accent); }
+@media (max-width: 939px) {
+  .position { --space: 5px; font-size: 13px; }
+  .position .date { font-size: 12px; }
+  .timeline-group h4 { font-size: 14.5px; }
+  .timeline-group p a { white-space: normal; }
+}
+@media (max-width: 759px) {
+  .position-full { display: none; }
+  .position-short, .timeline-details { display: block; }
+  .timeline-details { margin-block: 10px; font-size: 14px; }
+  .timeline-details > div { padding: 12px 0; border-top: 1px solid var(--hairline); }
+  .position { --space: 3px; font-size: clamp(11.5px, 3.2vw, 13px); line-height: 1.4; }
+  .milestone { gap: 6px; }
+  .milestone img { height: 30px; max-width: 48px; }
+  .position h4 { font-size: clamp(13px, 3.6vw, 15px); }
+  .position .date { font-size: clamp(11px, 3vw, 12px); }
+  .position .end-date { display: block; }
 }
 .archive { border-top: 1px solid var(--line); padding-top: 15px; font-size: 15px; }
 .archive summary { color: var(--accent); font-weight: 530; }
@@ -386,10 +372,7 @@ footer p { margin-block: 10px 5px; }
   .news > .news-list { margin-top: 7px; }
   .section-action { font-size: 13px; }
   .timeline-group { padding-block: 8px 14px; }
-  .timeline-label { margin-bottom: 5px; }
-  .timeline-label h3 { font-size: 15.5px; gap: 6px; }
-  .position { font-size: 14px; }
-  .position h4 { font-size: 16px; }
+  .timeline-label { margin-bottom: 5px; font-size: 15.5px; gap: 6px; }
   .honors .date { grid-column: 2; font-size: 13px; }
   footer p { font-size: 15px; }
   section, .paper { scroll-margin-top: 68px; }
@@ -450,6 +433,6 @@ footer p { margin-block: 10px 5px; }
   .projects h3 { font-size: 18px; gap: 6px; }
 }
 @media (prefers-reduced-motion: no-preference) {
-  html, .timeline { scroll-behavior: smooth; }
+  html { scroll-behavior: smooth; }
   a:hover, button:hover, summary:hover { transition: color .15s; }
 }

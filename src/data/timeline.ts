@@ -5,6 +5,8 @@ export interface TimelineItem {
   start: string;
   end?: string;
   title: string;
+  shortName: string;
+  shortTitle?: string;
   team?: string;
   organization: string;
   logoUrl: string;
@@ -33,9 +35,9 @@ export function formatMonth(date: string, month: "long" | "short" = "short") {
   });
 }
 
-function newestFirst(a: TimelineItem, b: TimelineItem) {
-  return b.start.localeCompare(a.start);
+function oldestFirst(a: TimelineItem, b: TimelineItem) {
+  return a.start.localeCompare(b.start);
 }
 
-export const academicTimeline = [...degrees, ...researchPositions.map(position)].sort(newestFirst);
-export const internshipTimeline = internships.map(position).sort(newestFirst);
+export const academicTimeline = [...degrees, ...researchPositions.map(position)].sort(oldestFirst);
+export const internshipTimeline = internships.map(position).sort(oldestFirst);

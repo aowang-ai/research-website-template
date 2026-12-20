@@ -3,6 +3,8 @@ export interface Experience {
   end?: string;
   title: string;
   company: string;
+  shortName: string;
+  shortTitle?: string;
   logoUrl: string;
   companyUrl?: string;
   team?: string;
@@ -16,6 +18,8 @@ export const liAuto = {
   title: "Intern",
   team: "Foundation Model Physical AI",
   company: "Li Auto",
+  shortName: "Li Auto",
+  shortTitle: "Physical AI Intern",
   companyUrl: "https://www.lixiang.com/",
   logoUrl: "/logos/li-auto.ico",
 };
@@ -24,6 +28,7 @@ export const sjtu = {
   start: "2025-06",
   title: "Research Assistant",
   company: "Shanghai Jiao Tong University",
+  shortName: "SJTU",
   companyUrl: "https://www.sjtu.edu.cn/",
   logoUrl: "/logos/sjtu.png",
   advisor: "Zhipeng Zhang",
@@ -37,6 +42,8 @@ export const senseTime = {
   end: "2024-08",
   title: "Algorithm Research Intern",
   company: "SenseTime Research",
+  shortName: "SenseTime",
+  shortTitle: "Research Intern",
   team: "Fundamental Vision",
   description:
     "Designed driving scenarios in CARLA, processed simulation data, and trained UniAD models.",
@@ -54,6 +61,7 @@ export const internships: Experience[] = [
     end: "2024-02",
     title: "Short-term Intern",
     company: "SAIC Volkswagen",
+    shortName: "SAIC VW",
     description: "Explored applications of AI to intelligent driving in the EHH department.",
     logoUrl: "/logos/volkswagen.png",
   },
