@@ -114,6 +114,7 @@ nav [aria-current] { color: var(--accent); font-weight: 620; }
 .news-list time { color: var(--muted); font-size: 13px; font-variant-numeric: tabular-nums; padding-top: 2px; }
 .news-list svg { margin-top: 1px; }
 .news-list p { text-wrap: balance; }
+.news-list strong { font-weight: 700; white-space: nowrap; }
 .news-list [data-kind="code"] a { white-space: nowrap; }
 @media (hover: hover) and (prefers-reduced-motion: no-preference) {
   .news-list li:is(:hover, :focus-within) svg { animation: news-pop .4s ease-out; }

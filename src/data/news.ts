@@ -4,7 +4,7 @@ import { skydive, tokenDiet } from "./open-source";
 export interface NewsItem {
   date: string;
   kind: "conference" | "code" | "journal" | "internship" | "talk";
-  content: (string | { label: string; href: string })[];
+  content: (string | { label: string; href: string } | { venue: string })[];
 }
 
 // Newest first. Dates are months of public updates, not conference dates.
@@ -13,7 +13,9 @@ export const newsData: NewsItem[] = [
     date: "2026-12",
     kind: "conference",
     content: [
-      "Four papers accepted at ICLR 2027! I’m first author on ",
+      "Four papers accepted at ",
+      { venue: "ICLR 2027" },
+      "! I’m first author on ",
       { label: "IAC", href: "#iac" },
       " and ",
       { label: "Cartender", href: "#cartender" },
@@ -37,7 +39,9 @@ export const newsData: NewsItem[] = [
     content: [
       "Our ",
       { label: "survey of end-to-end autonomous driving", href: "#ge2ead" },
-      " was accepted by IJCV! It covers over 200 papers.",
+      " was accepted by ",
+      { venue: "IJCV" },
+      "! It covers over 200 papers.",
     ],
   },
   {
@@ -54,7 +58,9 @@ export const newsData: NewsItem[] = [
     kind: "talk",
     content: [
       { label: "CityWeave", href: "#cityweave" },
-      " was selected for an oral presentation at KDD 2026!",
+      " was selected for an oral presentation at ",
+      { venue: "KDD 2026" },
+      "!",
     ],
   },
 ];

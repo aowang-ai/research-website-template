@@ -13,15 +13,15 @@ function Updates({ items }: { items: NewsItem[] }) {
           <time dateTime={date}>{formatMonth(date)}</time>
           <NewsIcon kind={kind} />
           <p>
-            {content.map((part) =>
-              typeof part === "string" ? (
-                part
-              ) : (
+            {content.map((part) => {
+              if (typeof part === "string") return part;
+              if ("venue" in part) return <strong key={part.venue}>{part.venue}</strong>;
+              return (
                 <a key={part.href} href={part.href}>
                   {part.label}
                 </a>
-              ),
-            )}
+              );
+            })}
           </p>
         </li>
       ))}
