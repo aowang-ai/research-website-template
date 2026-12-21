@@ -1,8 +1,9 @@
 import Image from "next/image";
 import { PaperFigure } from "./paper-figure";
-import { useState } from "react";
+import { useId, useState } from "react";
 import { ArrowUpRight, ChevronDown, FileText } from "lucide-react";
 import { aboutMe } from "@/data/aboutme";
+import { institutions, type InstitutionId } from "@/data/institutions";
 import { isFirstAuthor, type Publication } from "@/data/publication";
 
 function AuthorList({ authors }: { authors: string }) {
@@ -36,6 +37,51 @@ function AuthorList({ authors }: { authors: string }) {
         </button>
       )}
     </p>
+  );
+}
+
+function Affiliation({ id }: { id: InstitutionId }) {
+  const { label, name, logo } = institutions[id];
+  return (
+    <span className="affiliation" title={name}>
+      <Image src={logo} alt="" width={17} height={17} className={id} />
+      {label}
+      {name !== label && <span className="sr-only"> ({name})</span>}
+    </span>
+  );
+}
+
+function AffiliationList({ ids }: { ids: InstitutionId[] }) {
+  const [expanded, setExpanded] = useState(false);
+  const moreId = useId();
+  const first = ids.slice(0, 3);
+  const rest = ids.slice(3);
+
+  return (
+    <div className="affiliations" role="group" aria-label="Author affiliations">
+      {first.map((id) => (
+        <Affiliation key={id} id={id} />
+      ))}
+      {rest.length > 0 && (
+        <>
+          <button
+            type="button"
+            aria-expanded={expanded}
+            aria-controls={moreId}
+            onClick={() => setExpanded(!expanded)}
+          >
+            {expanded ? "Show fewer" : "+" + rest.length + " more"}
+            <span className="sr-only">
+              {!expanded && rest.length === 1 ? " affiliation" : " affiliations"}
+            </span>
+            <ChevronDown size={13} />
+          </button>
+          <div id={moreId} className="more-affiliations" hidden={!expanded}>
+            {expanded && rest.map((id) => <Affiliation key={id} id={id} />)}
+          </div>
+        </>
+      )}
+    </div>
   );
 }
 
@@ -80,6 +126,7 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
         </div>
         <h3>{titleUrl ? <a href={titleUrl}>{title}</a> : title}</h3>
         {authors && <AuthorList authors={authors} />}
+        {institutions && <AffiliationList ids={institutions} />}
         {tldr && <p className="summary">{tldr}</p>}
         <div className="resource-links">
           {paperUrl && (
@@ -120,13 +167,11 @@ export function PublicationEntry({ publication }: { publication: Publication }) 
               <div>
                 <Image src={detailImageUrl} width={1200} height={600} alt={title + " overview"} />
                 <p>{abstract}</p>
-                {institutions && <small>{institutions.join(" · ")}</small>}
                 {rank && <small>{rank}</small>}
               </div>
             </details>
           )}
         </div>
-        {!figure && institutions && <small>{institutions.join(" · ")}</small>}
       </div>
     </article>
   );
