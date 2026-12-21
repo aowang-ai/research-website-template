@@ -162,7 +162,7 @@ export function DrivingCar() {
     const track = vehicle.parentElement!;
     const exit = track.clientWidth + vehicle.clientWidth * 0.45;
     const entry = -(vehicle.offsetLeft + vehicle.clientWidth);
-    const duration = 1700;
+    const duration = 2100;
     const route = [
       { x: 0, offset: 0, easing: "cubic-bezier(.56,0,.77,.45)" },
       { x: exit, offset: 0.52, easing: "step-end" },
@@ -209,7 +209,7 @@ export function DrivingCar() {
         { opacity: 1, transform: "translate(178px,10px)", offset: 0.85 },
         { opacity: 0, transform: "translate(178px,10px)" },
       ],
-      540,
+      duration * 0.32,
     );
     vehicle.querySelector("." + styles.trail)?.animate(
       [
