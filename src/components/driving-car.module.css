@@ -42,6 +42,11 @@
   overflow: visible;
 }
 
+.copilot {
+  transform-box: fill-box;
+  transform-origin: 50% 78%;
+}
+
 .vanes,
 .trail {
   transform-origin: 0 0;

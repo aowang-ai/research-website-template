@@ -111,14 +111,16 @@ function ConceptCar() {
         fill="#c9e9ff"
       />
       <g clipPath="url(#zc-window)">
-        <image
-          href="/copilot.webp"
-          x="110"
-          y="-17"
-          width="74"
-          height="74"
-          transform="rotate(-7 147 20)"
-        />
+        <g className={styles.copilot}>
+          <image
+            href="/copilot.webp"
+            x="110"
+            y="-17"
+            width="74"
+            height="74"
+            transform="rotate(-7 147 20)"
+          />
+        </g>
       </g>
       <path d="M65 46C131 65 163 41 225 43C201 51 182 69 156 70L87 77Z" fill="url(#zc-facing)" />
       <path d="M80 78C117 71 156 74 196 62Q183 70 177 77L84 82Z" fill="#2f5064" />
@@ -169,6 +171,26 @@ export function DrivingCar() {
     ];
     vehicle.animate(
       route.map(({ x, ...frame }) => ({ ...frame, transform: `translateX(${x}px)` })),
+      duration,
+    );
+
+    // Lean back at launch, then nod forward and settle as the car slows.
+    vehicle.querySelector("." + styles.copilot)?.animate(
+      [
+        { tilt: 0, offset: 0 },
+        { tilt: -12, offset: 0.11 },
+        { tilt: 15, offset: 0.24 },
+        { tilt: -8, offset: 0.39 },
+        { tilt: -6, offset: 0.57 },
+        { tilt: 19, offset: 0.73 },
+        { tilt: -7, offset: 0.85 },
+        { tilt: 3, offset: 0.94 },
+        { tilt: 0, offset: 1 },
+      ].map(({ tilt, offset }) => ({
+        transform: `rotate(${tilt}deg)`,
+        offset,
+        easing: "ease-in-out",
+      })),
       duration,
     );
 
