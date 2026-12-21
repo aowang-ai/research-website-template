@@ -25,7 +25,7 @@ function Wheel({ x }: { x: number }) {
 
 function ConceptCar() {
   return (
-    <svg viewBox="0 -10 300 106" fill="none">
+    <svg viewBox="0 -15 300 106" fill="none">
       <defs>
         <clipPath id="zc-window">
           <path d={`${windowEdge}V-40H93Z`} />
@@ -113,12 +113,12 @@ function ConceptCar() {
       <g clipPath="url(#zc-window)">
         <g className={styles.copilot}>
           <image
-            href="/copilot.webp"
-            x="110"
-            y="-17"
-            width="74"
-            height="74"
-            transform="rotate(-7 147 20)"
+            href="/copilot.webp?v=2"
+            x="104"
+            y="-25"
+            width="86"
+            height="86"
+            transform="rotate(-5 147 18)"
           />
         </g>
       </g>
@@ -160,13 +160,15 @@ export function DrivingCar() {
 
     // Keep the home link stationary. Wrap the mark around only while it is outside the track.
     const track = vehicle.parentElement!;
-    const exit = track.clientWidth + vehicle.clientWidth * 0.45;
+    const exit = track.clientWidth - vehicle.offsetLeft + vehicle.clientWidth * 0.15;
     const entry = -(vehicle.offsetLeft + vehicle.clientWidth);
-    const duration = 2100;
+    const duration = 3300;
+    const exitOffset = 0.57;
+    const entryOffset = 0.58;
     const route = [
-      { x: 0, offset: 0, easing: "cubic-bezier(.56,0,.77,.45)" },
-      { x: exit, offset: 0.52, easing: "step-end" },
-      { x: entry, offset: 0.57, easing: "cubic-bezier(.15,.63,.35,1)" },
+      { x: 0, offset: 0, easing: "cubic-bezier(.38,0,.70,.62)" },
+      { x: exit, offset: exitOffset, easing: "step-end" },
+      { x: entry, offset: entryOffset, easing: "cubic-bezier(.24,.54,.55,1)" },
       { x: 0, offset: 1 },
     ];
     vehicle.animate(
@@ -181,7 +183,7 @@ export function DrivingCar() {
         { tilt: -12, offset: 0.11 },
         { tilt: 15, offset: 0.24 },
         { tilt: -8, offset: 0.39 },
-        { tilt: -6, offset: 0.57 },
+        { tilt: -6, offset: entryOffset },
         { tilt: 19, offset: 0.73 },
         { tilt: -7, offset: 0.85 },
         { tilt: 3, offset: 0.94 },
@@ -218,7 +220,7 @@ export function DrivingCar() {
         { opacity: 1, transform: "scaleX(1.3)", offset: 0.78 },
         { opacity: 0, transform: "scaleX(1.4)" },
       ],
-      duration * 0.52,
+      duration * exitOffset,
     );
   }
 
