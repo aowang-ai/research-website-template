@@ -5,6 +5,7 @@ import styles from "./driving-car.module.css";
 
 const wheelRadius = 23;
 const viewWidth = 300;
+const windowEdge = "M93 44C153 52 187 34 234 39";
 
 function Wheel({ x }: { x: number }) {
   return (
@@ -24,8 +25,11 @@ function Wheel({ x }: { x: number }) {
 
 function ConceptCar() {
   return (
-    <svg viewBox="0 0 300 106" fill="none">
+    <svg viewBox="0 -10 300 106" fill="none">
       <defs>
+        <clipPath id="zc-window">
+          <path d={`${windowEdge}V-40H93Z`} />
+        </clipPath>
         <linearGradient id="zc-alloy" x2="0.07" y2="1">
           <stop stopColor="#6c8397" />
           <stop offset=".3" stopColor="#c6d9e5" />
@@ -106,6 +110,16 @@ function ConceptCar() {
         d="M59 38C102 19 114 14 143 16Q157 17 180 27Q157 19 143 18C115 17 102 22 59 38Z"
         fill="#c9e9ff"
       />
+      <g clipPath="url(#zc-window)">
+        <image
+          href="/copilot.webp"
+          x="110"
+          y="-17"
+          width="74"
+          height="74"
+          transform="rotate(-7 147 20)"
+        />
+      </g>
       <path d="M65 46C131 65 163 41 225 43C201 51 182 69 156 70L87 77Z" fill="url(#zc-facing)" />
       <path d="M80 78C117 71 156 74 196 62Q183 70 177 77L84 82Z" fill="#2f5064" />
       <path
@@ -116,7 +130,7 @@ function ConceptCar() {
       <path d="M9 44L51 41L24 46L9 48Z" fill="#ff444b" />
       <path d="M226 42Q280 41 291 61L292 69Q288 76 265 80L254 51Z" fill="#102433" />
       <path
-        d="M93 44C153 52 187 34 234 39Q276 42 290 59Q264 45 226 44C178 42 151 56 93 44Z"
+        d={`${windowEdge}Q276 42 290 59Q264 45 226 44C178 42 151 56 93 44Z`}
         fill="url(#zc-edge)"
       />
       <path d="M184 43Q253 34 287 56Q249 38 184 43Z" fill="white" />
